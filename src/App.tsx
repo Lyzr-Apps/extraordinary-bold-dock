@@ -225,21 +225,27 @@ function App() {
       return
     }
 
-    // Simulate sending escalation ticket
-    const agentMessage: Message = {
-      id: Math.random().toString(36).substring(7),
-      type: 'agent',
-      content: `Thank you for providing your information! We've created ticket #${Math.random().toString(36).substring(2, 9).toUpperCase()} and our support team will reach out to you at ${escalationData.email} within 24 hours.`,
-      timestamp: new Date(),
-      metadata: {
-        ticket_id: Math.random().toString(36).substring(2, 9).toUpperCase(),
-        visitor_email: escalationData.email,
-      },
-    }
-    setMessages(prev => [...prev, agentMessage])
-    setShowEscalationForm(false)
-    setEscalationData({ name: '', email: '', message: '' })
-    showNotification('success', 'Ticket submitted successfully!')
+    setLoading(true)
+
+    // Simulate sending escalation ticket with a small delay
+    setTimeout(() => {
+      const ticketId = Math.random().toString(36).substring(2, 9).toUpperCase()
+      const agentMessage: Message = {
+        id: Math.random().toString(36).substring(7),
+        type: 'agent',
+        content: `Thank you for providing your information! We've created ticket #${ticketId} and our support team will reach out to you at ${escalationData.email} within 24 hours.`,
+        timestamp: new Date(),
+        metadata: {
+          ticket_id: ticketId,
+          visitor_email: escalationData.email,
+        },
+      }
+      setMessages(prev => [...prev, agentMessage])
+      setShowEscalationForm(false)
+      setEscalationData({ name: '', email: '', message: '' })
+      setLoading(false)
+      showNotification('success', 'Ticket submitted successfully!')
+    }, 500)
   }
 
   return (
@@ -477,19 +483,6 @@ function App() {
         </div>
       )}
 
-      {/* Escalation Dialog (if needed for mobile optimization) */}
-      {showEscalationForm && (
-        <Dialog open={showEscalationForm} onOpenChange={setShowEscalationForm}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Submit Support Ticket</DialogTitle>
-              <DialogDescription>
-                We couldn't find an answer in our knowledge base. Our team will get back to you shortly.
-              </DialogDescription>
-            </DialogHeader>
-          </DialogContent>
-        </Dialog>
-      )}
     </div>
   )
 }
