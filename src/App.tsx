@@ -167,11 +167,13 @@ function App() {
       if (typeof agentResponse === 'string') {
         try {
           agentResponse = parseLLMJson(agentResponse, {})
-        } catch {
+        } catch (e) {
           // If not JSON, treat as plain text
           agentResponse = { message: agentResponse, response_type: 'answer_found' }
         }
       }
+
+      console.log('Agent response:', agentResponse)
 
       const isEscalated = agentResponse?.response_type === 'escalated' || (agentResponse?.confidence && agentResponse.confidence < 0.7)
 
